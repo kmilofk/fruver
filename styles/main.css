@@ -1,0 +1,279 @@
+.glass-border {
+  border-top: 1px solid rgba(63, 255, 129, 0.2);
+  border-left: 1px solid rgba(63, 255, 129, 0.2);
+}
+
+.text-glow {
+  text-shadow: 0 0 12px rgba(63, 255, 129, 0.4);
+}
+
+/* Animación de entrada para elementos cuando haces scroll */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animación general para transiciones */
+.smooth-transition {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #08100c;
+  color: #f6fff7;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+/* Prevenir desbordamiento horizontal en todos los elementos */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Efectos en scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08100c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(63, 255, 129, 0.4);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(63, 255, 129, 0.8);
+}
+
+/* ============================================
+   NOTIFICACIONES TOAST
+   ============================================ */
+
+.toast-notification {
+  animation: slideIn 0.3s ease forwards;
+  backdrop-filter: blur(8px);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   BOTONES - ESTADOS
+   ============================================ */
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:disabled:hover {
+  transform: none !important;
+}
+
+/* ============================================
+   ANIMACIÓN DE CARGA (SPINNER)
+   ============================================ */
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* ============================================
+   MEJORAS DE ACCESIBILIDAD
+   ============================================ */
+
+/* Focus visible para navegación por teclado */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(63, 255, 129, 0.5);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.pointer-events-auto {
+  pointer-events: auto;
+}
+
+/* ============================================
+   FILTRO DE PRODUCTOS - ANIMACIONES PREMIUM
+   ============================================ */
+
+.product-card {
+  /* Optimización para animaciones suaves */
+  will-change: opacity, transform;
+  backface-visibility: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Estado inicial: visible por defecto (sin filtro aplicado) */
+.product-card:not(.filter-hidden):not(.animate-in):not(.animate-out) {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Estado base visible */
+.product-card.filter-visible {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+}
+
+/* Estado oculto (después de animación) */
+.product-card.filter-hidden {
+  opacity: 0;
+  transform: scale(0.94) translateY(4px);
+  pointer-events: none;
+}
+
+/* Transición de entrada: fade in + scale up sutil */
+@keyframes filterFadeIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Transición de salida: fade out + scale down sutil */
+@keyframes filterFadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.96) translateY(4px);
+  }
+}
+
+/* Clases de animación con easing premium */
+.product-card.animate-in {
+  animation: filterFadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.product-card.animate-out {
+  animation: filterFadeOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Stagger delays sutiles para efecto cascada elegante */
+.product-card.stagger-1 { animation-delay: 0ms; }
+.product-card.stagger-2 { animation-delay: 30ms; }
+.product-card.stagger-3 { animation-delay: 60ms; }
+.product-card.stagger-4 { animation-delay: 90ms; }
+.product-card.stagger-5 { animation-delay: 120ms; }
+.product-card.stagger-6 { animation-delay: 150ms; }
+
+/* ============================================
+   SCROLLBAR OCULTO PARA FILTROS MÓVILES
+   ============================================ */
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   MENÚ MÓVIL - ANIMACIONES
+   ============================================ */
+
+.mobile-menu-overlay {
+  pointer-events: none;
+}
+
+.mobile-menu-overlay:not(.hidden) {
+  pointer-events: auto;
+}
+
+/* ============================================
+   MEJORAS RESPONSIVE ADICIONALES
+   ============================================ */
+
+/* Prevenir desbordamiento en móviles */
+@media (max-width: 640px) {
+  /* Ajustar tamaños de fuentes grandes */
+  h1 {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  /* Asegurar que las imágenes no se desborden */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Ajustar padding de secciones */
+  section {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* ============================================
+   ANIMACIÓN SHIMMER PARA MODAL Y CTA
+   ============================================ */
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-\[shimmer_1\.5s_infinite\] {
+  animation: shimmer 1.5s infinite;
+}

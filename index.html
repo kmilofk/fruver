@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Fruver El Edén | Frescura y Calidad</title>
+
+  <meta name="description"
+    content="Frutas y verduras frescas de la mejor calidad. Productos seleccionados directamente del campo a tu mesa en La Plata, Huila.">
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles/main.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+  <!-- Tailwind Config -->
+  <script src="scripts/tailwind-config.js"></script>
+</head>
+
+<body class="font-body selection:bg-primary selection:text-on-primary">
+
+  <!-- TopNavBar -->
+  <nav
+    class="fixed top-0 w-full z-50 border-b border-emerald-500/20 bg-emerald-950/60 backdrop-blur-xl flex justify-between items-center px-4 md:px-8 h-20 shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]">
+    <div
+      class="nav-logo text-xl md:text-2xl font-bold tracking-tighter text-emerald-400 drop-shadow-[0_0_8px_rgba(63,255,129,0.5)] font-headline cursor-pointer transition-transform hover:scale-105">
+      Fruver El Edén
+    </div>
+
+    <!-- Menú Desktop -->
+    <div class="hidden md:flex items-center gap-10">
+      <a class="text-emerald-400 border-b-2 border-emerald-400 pb-1 font-['Space_Grotesk'] tracking-widest uppercase text-xs"
+        href="#">Inicio</a>
+      <a class="text-emerald-100/70 hover:text-emerald-400 transition-colors font-['Space_Grotesk'] tracking-widest uppercase text-xs"
+        href="#catalogo">Productos</a>
+      <a class="text-emerald-100/70 hover:text-emerald-400 transition-colors font-['Space_Grotesk'] tracking-widest uppercase text-xs"
+        href="#nosotros">Nosotros</a>
+      <a class="text-emerald-100/70 hover:text-emerald-400 transition-colors font-['Space_Grotesk'] tracking-widest uppercase text-xs"
+        href="#contacto">Contacto</a>
+    </div>
+
+    <!-- Botones Derecha -->
+    <div class="flex items-center gap-4 md:gap-6">
+      <!-- Búsqueda Desktop -->
+      <div
+        class="hidden lg:flex items-center bg-surface-container px-4 py-2 rounded-full border border-outline-variant/30 focus-within:border-primary/50 transition-colors">
+        <span class="material-symbols-outlined text-emerald-400 text-sm">search</span>
+        <input
+          class="bg-transparent border-none outline-none focus:ring-0 text-xs text-on-surface-variant placeholder:text-emerald-100/20 w-48 font-label ml-2"
+          placeholder="Buscar productos frescos..." type="text" />
+      </div>
+
+      <!-- Botón Menú Móvil -->
+      <button class="mobile-menu-btn md:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-emerald-900/50 border border-emerald-500/30 hover:bg-emerald-800/50 transition-all" aria-label="Abrir menú">
+        <span class="material-symbols-outlined text-emerald-400 text-2xl">menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Menú Móvil Sidebar -->
+  <div class="mobile-menu-overlay fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true">
+    <!-- Overlay oscuro -->
+    <div class="absolute inset-0 bg-emerald-950/90 backdrop-blur-sm transition-opacity opacity-0"></div>
+
+    <!-- Sidebar deslizante -->
+    <div class="absolute top-0 right-0 h-full w-[85%] max-w-sm bg-gradient-to-b from-emerald-950 via-emerald-900 to-black transform translate-x-full transition-transform duration-300">
+      <!-- Header del menú -->
+      <div class="flex items-center justify-between p-6 border-b border-emerald-500/20">
+        <span class="text-lg font-bold text-emerald-400 font-headline">Menú</span>
+        <button class="mobile-menu-close w-10 h-10 flex items-center justify-center rounded-lg bg-emerald-900/50 border border-emerald-500/30 hover:bg-emerald-800/50 hover:rotate-90 transition-all" aria-label="Cerrar menú">
+          <span class="material-symbols-outlined text-emerald-400 text-2xl">close</span>
+        </button>
+      </div>
+
+      <!-- Enlaces de navegación -->
+      <nav class="flex flex-col p-6 gap-2">
+        <a href="#" class="mobile-menu-link group flex items-center gap-4 px-4 py-4 rounded-xl bg-emerald-900/30 border border-emerald-500/20 hover:bg-emerald-800/50 hover:border-emerald-400/40 transition-all">
+          <span class="material-symbols-outlined text-emerald-400 group-hover:scale-110 transition-transform">home</span>
+          <span class="text-emerald-100 font-['Space_Grotesk'] uppercase tracking-wider text-sm">Inicio</span>
+        </a>
+        <a href="#catalogo" class="mobile-menu-link group flex items-center gap-4 px-4 py-4 rounded-xl bg-emerald-900/30 border border-emerald-500/20 hover:bg-emerald-800/50 hover:border-emerald-400/40 transition-all">
+          <span class="material-symbols-outlined text-emerald-400 group-hover:scale-110 transition-transform">shopping_bag</span>
+          <span class="text-emerald-100 font-['Space_Grotesk'] uppercase tracking-wider text-sm">Productos</span>
+        </a>
+        <a href="#nosotros" class="mobile-menu-link group flex items-center gap-4 px-4 py-4 rounded-xl bg-emerald-900/30 border border-emerald-500/20 hover:bg-emerald-800/50 hover:border-emerald-400/40 transition-all">
+          <span class="material-symbols-outlined text-emerald-400 group-hover:scale-110 transition-transform">info</span>
+          <span class="text-emerald-100 font-['Space_Grotesk'] uppercase tracking-wider text-sm">Nosotros</span>
+        </a>
+        <a href="#contacto" class="mobile-menu-link group flex items-center gap-4 px-4 py-4 rounded-xl bg-emerald-900/30 border border-emerald-500/20 hover:bg-emerald-800/50 hover:border-emerald-400/40 transition-all">
+          <span class="material-symbols-outlined text-emerald-400 group-hover:scale-110 transition-transform">mail</span>
+          <span class="text-emerald-100 font-['Space_Grotesk'] uppercase tracking-wider text-sm">Contacto</span>
+        </a>
+      </nav>
+
+      <!-- Búsqueda Móvil -->
+      <div class="px-6 mt-4">
+        <div class="flex items-center bg-surface-container/50 px-4 py-3 rounded-xl border border-outline-variant/30 focus-within:border-primary/50 transition-colors">
+          <span class="material-symbols-outlined text-emerald-400 text-sm">search</span>
+          <input
+            class="bg-transparent border-none outline-none focus:ring-0 text-sm text-on-surface-variant placeholder:text-emerald-100/20 w-full font-label ml-3"
+            placeholder="Buscar productos..." type="text" />
+        </div>
+      </div>
+
+      <!-- Footer del menú -->
+      <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-emerald-500/20 bg-emerald-950/50 backdrop-blur-sm">
+        <div class="flex items-center justify-center gap-4 text-emerald-300/60 text-xs">
+          <span class="material-symbols-outlined text-sm">eco</span>
+          <span class="font-label uppercase tracking-wider">Productos 100% Frescos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="relative min-h-screen flex items-center pt-20">
+    <!-- Ambient Bio-luminescent Glow -->
+    <div
+      class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] md:w-[800px] h-[600px] md:h-[800px] bg-primary/10 rounded-full blur-[100px] md:blur-[120px] pointer-events-none">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-8 w-full grid grid-cols-1 lg:grid-cols-2 items-center gap-8 lg:gap-12 z-10 fade-in-up">
+      <div class="space-y-6 md:space-y-8 fade-in-up">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/30 border border-secondary/20 text-secondary font-label text-[9px] md:text-[10px] tracking-[0.2em] uppercase cursor-default">
+          <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+          Calidad Fresca Garantizada
+        </div>
+        <h1
+          class="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-headline font-bold leading-[0.9] tracking-tighter text-on-surface">
+          Del campo a tu mesa con <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary text-glow">la mejor
+            frescura</span>
+        </h1>
+        <p class="text-on-surface-variant text-sm md:text-base lg:text-lg max-w-lg font-body leading-relaxed">
+          Frutas y verduras seleccionadas diariamente. Productos de la región con la mejor calidad y precios accesibles
+          para tu hogar.
+        </p>
+        <div class="flex flex-wrap gap-3 md:gap-4 pt-2 md:pt-4">
+          <button
+            class="bg-primary text-on-primary px-6 md:px-8 py-3 md:py-4 rounded-md font-headline font-bold tracking-tight hover:bg-primary-fixed-dim transition-all shadow-[0_0_20px_rgba(63,255,129,0.3)] flex items-center gap-2 md:gap-3 text-sm md:text-base"
+            id="btn-explorar">
+            EXPLORAR COSECHA
+            <span class="material-symbols-outlined text-base md:text-lg">bolt</span>
+          </button>
+          <a href="#nosotros"
+            class="bg-surface-variant/40 backdrop-blur-md border border-primary/20 text-primary px-6 md:px-8 py-3 md:py-4 rounded-md font-headline font-bold tracking-tight hover:bg-primary/10 transition-all inline-flex items-center justify-center text-sm md:text-base">
+            SABER MÁS
+          </a>
+        </div>
+      </div>
+
+      <div class="relative group fade-in-up" style="transition-delay: 200ms;">
+        <!-- Main Hero Image with Asymmetry -->
+        <div class="relative aspect-square md:aspect-[4/5] rounded-xl overflow-hidden glass-border shadow-2xl">
+          <img alt="Fotografía macro hiperrealista de vegetales verdes frescos y frutas"
+            class="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDC5dCQviDXaK6mlL5I8jjgwTVrGxpo66GClPZ81-Y7x0ClPZvLy8RDD6YI4aoAFvouEBihXfHeLXcI-yViX1Fo4I_Gf8uXmF8TfCaWMIt_J8Cl54SP8DQL5XGLj4YkQGSc1--l4ICef1g535Y1kdtTPd5xzUzOkzJo11ZR4F-bMvowaiU402tQb6QljHso5UAXuBXO3KZ6WyPfQuHgcBr50RkFBmwNx5iRKI6iwnC6hNITUYVxg4Bw-pHmEyWvieNzV-u0lGNUbl0"
+            loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-80"></div>
+        </div>
+
+        <!-- Floating Element: Freshness Meter -->
+        <div
+          class="absolute -bottom-3 -left-3 md:-bottom-6 md:-left-8 bg-emerald-950/80 backdrop-blur-2xl p-3 md:p-5 rounded-2xl border border-emerald-500/30 shadow-[0_8px_32px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_40px_rgba(63,255,129,0.15)] hover:-translate-y-1 transition-all duration-300 w-[180px] md:w-64">
+          <div class="flex items-center gap-1.5 md:gap-2 mb-1.5 md:mb-2">
+            <span class="material-symbols-outlined text-emerald-400 text-sm md:text-base"
+              style="font-variation-settings: 'FILL' 1;">eco</span>
+            <p class="text-[8px] md:text-[9px] font-label text-emerald-300/80 uppercase tracking-[0.15em]">Frescura</p>
+          </div>
+          <div class="flex items-baseline gap-1 mb-1.5 md:mb-2">
+            <h3 class="font-headline text-xl md:text-3xl font-bold text-emerald-400">98.4%</h3>
+          </div>
+          <div class="h-1 w-full bg-emerald-950/50 rounded-full overflow-hidden mb-1.5 md:mb-2">
+            <div
+              class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 w-[98.4%] shadow-[0_0_8px_rgba(52,211,153,0.5)] rounded-full">
+            </div>
+          </div>
+          <p class="text-[7px] md:text-[9px] text-emerald-300/60 font-label leading-tight">Recolectado hace 2h 14m</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Promotions / Dynamic Banners -->
+  <section class="py-8 md:py-12 bg-surface">
+    <div class="max-w-7xl mx-auto px-4 md:px-8 fade-in-up">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 relative h-40 md:h-48 rounded-xl overflow-hidden group cursor-pointer">
+          <div class="absolute inset-0 bg-gradient-to-r from-secondary-container/80 to-transparent z-10"></div>
+          <img alt="Exhibición panorámica de productos frescos y coloridos"
+            class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLn5UmamzAdTq_2zeaikbe8pCm8cWNanzN3SG8iwE5TSecAtXDTlQCh-2iKQ74fGJ2eIjAjjPQ3wie834DukyZL2WOJZ_LC0LT44-NKpo1cTp-tTcyhP_C6PJiaDqkgoQE0C0kPTvKScVqxyK5wlepSzFojHdx2jli9b8NktCJKSxTYVVks0qz4U1HyTP7nw3a3IjzfrRL-Zi7KvE625HEvMlabpo0Cg7Z6w2SjxlVp5E2vBt2vWMfzRaLRmvOpn66VbzBbqXHJgE"
+            loading="lazy" />
+          <div class="relative z-20 h-full flex flex-col justify-center p-4 md:p-8">
+            <h4 class="font-headline font-bold text-xl md:text-3xl text-on-secondary-container">OFERTA DE TEMPORADA</h4>
+            <p class="text-on-secondary-container/70 font-body text-xs md:text-sm mt-1 md:mt-2">Frutas frescas con 30% de
+              descuento usando código: <span class="text-secondary font-bold">EDEN30</span></p>
+          </div>
+        </div>
+        <div
+          id="banner-combo-familiar"
+          class="bg-primary-container p-4 md:p-8 rounded-xl flex flex-col justify-between group cursor-pointer overflow-hidden relative transition-colors duration-300 hover:bg-primary-fixed-dim">
+          <div
+            class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-125 group-hover:opacity-20 transition-all duration-500">
+            <span class="material-symbols-outlined text-[80px] md:text-[120px]"
+              style="font-variation-settings: 'FILL' 1;">nutrition</span>
+          </div>
+          <h4 class="font-headline font-bold text-xl md:text-2xl text-on-primary-container leading-none z-10">COMBO<br />FAMILIAR
+          </h4>
+          <div
+            class="flex items-center gap-2 text-on-primary-container font-bold group-hover:gap-4 transition-all z-10 text-sm md:text-base">
+            ADQUIRIR <span class="material-symbols-outlined text-base md:text-lg">trending_flat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="py-16 md:py-24 bg-surface-container-low">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="flex flex-col md:flex-row items-end justify-between mb-12 md:mb-16 gap-6 fade-in-up">
+        <div>
+          <span class="text-secondary font-label tracking-[0.3em] uppercase text-xs mb-4 block">Calidad
+            Garantizada</span>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-headline font-bold text-on-surface max-w-xl">¿Por qué elegir Fruver El
+            Edén?</h2>
+        </div>
+        <div class="h-px flex-1 bg-outline-variant/20 mx-12 hidden lg:block"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+
+        <!-- Benefit 1 -->
+        <div
+          class="p-6 md:p-8 bg-surface-container border-l-2 border-primary/20 hover:border-primary transition-all duration-300 hover:-translate-y-2 fade-in-up"
+          style="transition-delay: 100ms;">
+          <span class="material-symbols-outlined text-primary text-3xl md:text-4xl mb-4 md:mb-6">biotech</span>
+          <h3 class="font-headline font-bold text-lg md:text-xl mb-3 md:mb-4 text-on-surface">Productos Frescos</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Seleccionamos diariamente las mejores frutas y
+            verduras para garantizar la máxima frescura en tu hogar.</p>
+        </div>
+
+        <!-- Benefit 2 -->
+        <div
+          class="p-6 md:p-8 bg-surface-container border-l-2 border-secondary/20 hover:border-secondary transition-all duration-300 hover:-translate-y-2 fade-in-up"
+          style="transition-delay: 200ms;">
+          <span class="material-symbols-outlined text-secondary text-3xl md:text-4xl mb-4 md:mb-6">local_shipping</span>
+          <h3 class="font-headline font-bold text-lg md:text-xl mb-3 md:mb-4 text-on-surface">Domicilios Rápidos</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Entrega a domicilio en La Plata. Llevamos la
+            frescura del campo hasta la puerta de tu casa.</p>
+        </div>
+
+        <!-- Benefit 3 -->
+        <div
+          class="p-6 md:p-8 bg-surface-container border-l-2 border-tertiary/20 hover:border-tertiary transition-all duration-300 hover:-translate-y-2 fade-in-up"
+          style="transition-delay: 300ms;">
+          <span class="material-symbols-outlined text-tertiary text-3xl md:text-4xl mb-4 md:mb-6">shield</span>
+          <h3 class="font-headline font-bold text-lg md:text-xl mb-3 md:mb-4 text-on-surface">100% Natural</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Productos naturales sin conservantes. Directo de
+            los agricultores locales a tu mesa.</p>
+        </div>
+
+        <!-- Benefit 4 -->
+        <div
+          class="p-8 bg-surface-container border-l-2 border-error/20 hover:border-error transition-all duration-300 hover:-translate-y-2 fade-in-up"
+          style="transition-delay: 400ms;">
+          <span class="material-symbols-outlined text-error text-4xl mb-6">verified</span>
+          <h3 class="font-headline font-bold text-xl mb-4 text-on-surface">Calidad Verificada</h3>
+          <p class="text-on-surface-variant text-sm leading-relaxed">Cada producto pasa por un riguroso control de
+            calidad para asegurar su frescura y sabor.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us / Nosotros Section -->
+  <section class="py-24 bg-surface-container-low relative" id="nosotros">
+    <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+
+        <!-- Columna de Imagen -->
+        <div class="relative fade-in-up group">
+          <div class="relative aspect-square md:aspect-[4/5] rounded-2xl overflow-hidden glass-border shadow-2xl">
+            <img alt="Agricultores locales cosechando frutas y verduras frescas en el campo"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-60"></div>
+
+            <!-- Overlay sutil al hover -->
+            <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors duration-700"></div>
+          </div>
+
+          <!-- Elemento flotante: Años de experiencia -->
+          <div
+            class="absolute -bottom-4 -right-4 md:-bottom-6 md:-right-6 bg-emerald-950/90 backdrop-blur-xl p-4 md:p-6 rounded-2xl border border-primary/30 shadow-[0_8px_32px_rgba(63,255,129,0.15)] hover:shadow-[0_12px_40px_rgba(63,255,129,0.2)] hover:-translate-y-1 transition-all duration-300">
+            <div class="text-center">
+              <p class="font-headline text-3xl md:text-4xl font-bold text-primary leading-none">+15</p>
+              <p class="text-[8px] md:text-[10px] font-label text-emerald-300/80 uppercase tracking-[0.2em] mt-1 md:mt-2">Años de Experiencia
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna de Contenido -->
+        <div class="fade-in-up" style="transition-delay: 200ms;">
+          <span class="text-primary font-label tracking-[0.3em] uppercase text-xs mb-4 block">Nuestra Historia</span>
+
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-headline font-bold text-on-surface mb-4 md:mb-6">
+            Del Campo a Tu Mesa con <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Amor y Dedición</span>
+          </h2>
+
+          <p class="text-on-surface-variant text-sm md:text-base leading-relaxed mb-4 md:mb-6 font-body">
+            En <strong class="text-on-surface">Fruver El Edén</strong>, somos una empresa familiar ubicada en el corazón
+            de La Plata, Huila. Desde nuestros inicios, nos hemos dedicado a conectar directamente a los agricultores
+            locales con las familias de nuestra comunidad.
+          </p>
+
+          <p class="text-on-surface-variant text-sm md:text-base leading-relaxed mb-6 md:mb-8 font-body">
+            Cada mañana, nuestro equipo selecciona personalmente los productos más frescos, asegurando que solo lo mejor
+            llegue a tu hogar. Trabajamos de la mano con campesinos de la región que comparten nuestro compromiso con la
+            calidad y la sostenibilidad.
+          </p>
+
+          <!-- Características -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-primary-container/50 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-primary text-2xl">eco</span>
+              </div>
+              <div>
+                <h4 class="font-headline font-bold text-on-surface mb-1">100% Natural</h4>
+                <p class="text-on-surface-variant text-sm font-body">Productos sin conservantes, directos del campo.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-secondary-container/50 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-secondary text-2xl">verified</span>
+              </div>
+              <div>
+                <h4 class="font-headline font-bold text-on-surface mb-1">Calidad Garantizada</h4>
+                <p class="text-on-surface-variant text-sm font-body">Cada producto pasa por riguroso control de calidad.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-tertiary-container/50 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-tertiary text-2xl">local_shipping</span>
+              </div>
+              <div>
+                <h4 class="font-headline font-bold text-on-surface mb-1">Frescura Diaria</h4>
+                <p class="text-on-surface-variant text-sm font-body">Recolección y entrega el mismo día.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div
+                class="w-12 h-12 rounded-full bg-primary-container/50 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-primary text-2xl">favorite</span>
+              </div>
+              <div>
+                <h4 class="font-headline font-bold text-on-surface mb-1">Trato Familiar</h4>
+                <p class="text-on-surface-variant text-sm font-body">Atención personalizada y cercana.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA Button -->
+          <a href="#catalogo"
+            class="inline-flex items-center gap-3 bg-primary text-on-primary px-8 py-4 rounded-md font-headline font-bold tracking-tight hover:bg-primary-fixed-dim transition-all shadow-[0_0_20px_rgba(63,255,129,0.3)]">
+            CONOCER PRODUCTOS
+            <span class="material-symbols-outlined">trending_flat</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent">
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section class="py-12 md:py-24 bg-surface relative" id="catalogo">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="text-center mb-12 md:mb-20 fade-in-up">
+        <h2 class="text-3xl md:text-5xl lg:text-6xl font-headline font-bold text-on-surface mb-4 md:mb-6">Nuestros Productos</h2>
+        <!-- Filtros con scroll horizontal en móvil -->
+        <div
+          class="flex justify-center flex-wrap gap-3 md:gap-6 font-label text-[10px] md:text-xs tracking-widest text-on-surface-variant uppercase overflow-x-auto md:overflow-visible pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-hide">
+          <button class="filter-btn text-primary border-b-2 border-primary pb-1 whitespace-nowrap" data-filter="todos">Todos los
+            Productos</button>
+          <button class="filter-btn hover:text-primary transition-colors pb-1 whitespace-nowrap" data-filter="frutas">Frutas</button>
+          <button class="filter-btn hover:text-primary transition-colors pb-1 whitespace-nowrap" data-filter="verduras">Verduras</button>
+          <button class="filter-btn hover:text-primary transition-colors pb-1 whitespace-nowrap"
+            data-filter="especiales">Especiales</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
+
+        <!-- Product Card 1 -->
+        <div
+          class="product-card group relative bg-surface-container rounded-lg p-5 transition-all duration-500 hover:bg-surface-container-high hover:shadow-[0_8px_30px_rgba(0,227,253,0.05)] fade-in-up border border-transparent hover:border-outline-variant/30"
+          data-category="verduras">
+          <div class="relative h-64 overflow-hidden rounded-md mb-6 glass-border">
+            <img alt="Papa pastusa y criolla fresca"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              src="https://images.rappi.com/products/1694704247986_c59ee9fb-5747-4228-b94d-1d42c61521af_235.jpg"
+              loading="lazy" />
+            <div
+              class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label text-primary border border-primary/30 uppercase tracking-tighter">
+              Origen: Regional
+            </div>
+          </div>
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h3 class="font-headline font-bold text-2xl text-on-surface">Papa Pastusa y Criolla</h3>
+              <p class="text-on-surface-variant text-[11px] uppercase font-label mt-1">Selección Premium</p>
+            </div>
+            <p class="font-headline text-2xl font-bold text-secondary">$4.500</p>
+          </div>
+          <div class="flex items-center gap-2 mb-6">
+            <div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-primary w-4/5 rounded-full"></div>
+            </div>
+            <span class="text-[9px] text-on-surface-variant font-label uppercase">Disponible: 80%</span>
+          </div>
+        </div>
+
+        <!-- Product Card 2 (Asymmetric Large) -->
+        <div
+          class="product-card group relative bg-surface-container rounded-lg p-5 transition-all duration-500 hover:bg-surface-container-high hover:shadow-[0_8px_30px_rgba(0,227,253,0.05)] fade-in-up border border-transparent hover:border-outline-variant/30"
+          data-category="frutas" style="transition-delay: 150ms;">
+          <div class="relative h-64 overflow-hidden rounded-md mb-6 glass-border">
+            <img alt="Plátano hartón y maduro fresco"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              src="https://www.agromundo.co/comunidad/sites/default/files/imagenes/clasificados/2014/06/13/902/platano-dominico-harton_2.jpg"
+              loading="lazy" />
+            <div
+              class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label text-secondary border border-secondary/30 uppercase tracking-tighter">
+              Origen: Local
+            </div>
+          </div>
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h3 class="font-headline font-bold text-2xl text-on-surface">Plátano Hartón y Maduro</h3>
+              <p class="text-on-surface-variant text-[11px] uppercase font-label mt-1">Cosecha del Día</p>
+            </div>
+            <p class="font-headline text-2xl font-bold text-secondary">$3.200</p>
+          </div>
+          <div class="flex items-center gap-2 mb-6">
+            <div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-secondary w-full rounded-full"></div>
+            </div>
+            <span class="text-[9px] text-on-surface-variant font-label uppercase">Disponible: 100%</span>
+          </div>
+        </div>
+
+        <!-- Product Card 3 -->
+        <div
+          class="product-card group relative bg-surface-container rounded-lg p-5 transition-all duration-500 hover:bg-surface-container-high hover:shadow-[0_8px_30px_rgba(0,227,253,0.05)] fade-in-up border border-transparent hover:border-outline-variant/30"
+          data-category="verduras" style="transition-delay: 300ms;">
+          <div class="relative h-64 overflow-hidden rounded-md mb-6 glass-border">
+            <img alt="Tomate chonto y larga vida fresco"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              src="https://cdn.croper.com/images/a5wl0emejgogwmh3atu75/original.jpeg" loading="lazy" />
+            <div
+              class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label text-tertiary border border-tertiary/30 uppercase tracking-tighter">
+              Origen: Huila
+            </div>
+          </div>
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h3 class="font-headline font-bold text-2xl text-on-surface">Tomate Chonto y Larga Vida</h3>
+              <p class="text-on-surface-variant text-[11px] uppercase font-label mt-1">Punto Exacto</p>
+            </div>
+            <p class="font-headline text-2xl font-bold text-secondary">$5.900</p>
+          </div>
+          <div class="flex items-center gap-2 mb-6">
+            <div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-tertiary w-1/3 rounded-full"></div>
+            </div>
+            <span class="text-[9px] text-on-surface-variant font-label uppercase">Disponible: 32%</span>
+          </div>
+        </div>
+
+        <!-- Product Card 4 -->
+        <div
+          class="product-card group relative bg-surface-container rounded-lg p-5 transition-all duration-500 hover:bg-surface-container-high hover:shadow-[0_8px_30px_rgba(0,227,253,0.05)] fade-in-up border border-transparent hover:border-outline-variant/30"
+          data-category="verduras" style="transition-delay: 100ms;">
+          <div class="relative h-64 overflow-hidden rounded-md mb-6 glass-border">
+            <img alt="Cebolla cabezona y junca fresca"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              src="https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              loading="lazy" />
+            <div
+              class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label text-primary border border-primary/30 uppercase tracking-tighter">
+              Origen: Regional
+            </div>
+          </div>
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h3 class="font-headline font-bold text-2xl text-on-surface">Cebolla Cabezona y Junca</h3>
+              <p class="text-on-surface-variant text-[11px] uppercase font-label mt-1">Selección Premium</p>
+            </div>
+            <p class="font-headline text-2xl font-bold text-secondary">$3.800</p>
+          </div>
+          <div class="flex items-center gap-2 mb-6">
+            <div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-primary w-3/4 rounded-full"></div>
+            </div>
+            <span class="text-[9px] text-on-surface-variant font-label uppercase">Disponible: 75%</span>
+          </div>
+        </div>
+
+        <!-- Product Card 5 -->
+        <div
+          class="product-card group relative bg-surface-container rounded-lg p-5 transition-all duration-500 hover:bg-surface-container-high hover:shadow-[0_8px_30px_rgba(0,227,253,0.05)] fade-in-up border border-transparent hover:border-outline-variant/30"
+          data-category="frutas" style="transition-delay: 200ms;">
+          <div class="relative h-64 overflow-hidden rounded-md mb-6 glass-border">
+            <img alt="Banano fresco y maduro"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              src="https://portalportuario.cl/wp-content/uploads/2022/01/Platano.jpg" loading="lazy" />
+            <div
+              class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label text-secondary border border-secondary/30 uppercase tracking-tighter">
+              Origen: Local
+            </div>
+          </div>
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h3 class="font-headline font-bold text-2xl text-on-surface">Banano</h3>
+              <p class="text-on-surface-variant text-[11px] uppercase font-label mt-1">Cosecha del Día</p>
+            </div>
+            <p class="font-headline text-2xl font-bold text-secondary">$4.200</p>
+          </div>
+          <div class="flex items-center gap-2 mb-6">
+            <div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-secondary w-5/6 rounded-full"></div>
+            </div>
+            <span class="text-[9px] text-on-surface-variant font-label uppercase">Disponible: 90%</span>
+          </div>
+        </div>
+
+        <!-- Product Card 6 -->
+        <div
+          class="product-card group relative bg-surface-container rounded-lg p-5 transition-all duration-500 hover:bg-surface-container-high hover:shadow-[0_8px_30px_rgba(0,227,253,0.05)] fade-in-up border border-transparent hover:border-outline-variant/30"
+          data-category="especiales" style="transition-delay: 300ms;">
+          <div class="relative h-64 overflow-hidden rounded-md mb-6 glass-border">
+            <img alt="Huevos frescos de granja"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSEktLztWcZFbCB9SMG5XGZjuxoQpNTxEncg&s"
+              loading="lazy" />
+            <div
+              class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label text-tertiary border border-tertiary/30 uppercase tracking-tighter">
+              Origen: Huila
+            </div>
+          </div>
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h3 class="font-headline font-bold text-2xl text-on-surface">Huevos Frescos</h3>
+              <p class="text-on-surface-variant text-[11px] uppercase font-label mt-1">100% Natural</p>
+            </div>
+            <p class="font-headline text-2xl font-bold text-secondary">$16.000</p>
+          </div>
+          <div class="flex items-center gap-2 mb-6">
+            <div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-tertiary w-2/3 rounded-full"></div>
+            </div>
+            <span class="text-[9px] text-on-surface-variant font-label uppercase">Disponible: 65%</span>
+          </div>
+        </div>
+
+        <!-- Product Card 7 -->
+        <div
+          class="product-card group relative bg-surface-container rounded-lg p-5 transition-all duration-500 hover:bg-surface-container-high hover:shadow-[0_8px_30px_rgba(0,227,253,0.05)] fade-in-up border border-transparent hover:border-outline-variant/30"
+          data-category="frutas" style="transition-delay: 100ms;">
+          <div class="relative h-64 overflow-hidden rounded-md mb-6 glass-border">
+            <img alt="Frutas cítricas - naranja y limón"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              src="https://www.tropicanafm.com/wp-content/uploads/2024/03/Bulto-de-naranja-760x428.jpg "
+              loading="lazy" />
+            <div
+              class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label text-primary border border-primary/30 uppercase tracking-tighter">
+              Origen: Regional
+            </div>
+          </div>
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h3 class="font-headline font-bold text-2xl text-on-surface">Frutas Cítricas</h3>
+              <p class="text-on-surface-variant text-[11px] uppercase font-label mt-1">Selección Premium</p>
+            </div>
+            <p class="font-headline text-2xl font-bold text-secondary">$7.500</p>
+          </div>
+          <div class="flex items-center gap-2 mb-6">
+            <div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-primary w-9/10 rounded-full"></div>
+            </div>
+            <span class="text-[9px] text-on-surface-variant font-label uppercase">Disponible: 95%</span>
+          </div>
+        </div>
+
+        <!-- Product Card 8 -->
+        <div
+          class="product-card group relative bg-surface-container rounded-lg p-5 transition-all duration-500 hover:bg-surface-container-high hover:shadow-[0_8px_30px_rgba(0,227,253,0.05)] fade-in-up border border-transparent hover:border-outline-variant/30"
+          data-category="frutas" style="transition-delay: 200ms;">
+          <div class="relative h-64 overflow-hidden rounded-md mb-6 glass-border">
+            <img alt="Aguacate hass y papelillo fresco"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              src="https://www.ica.gov.co/CMSPages/GetFile.aspx?guid=f351fb40-70bc-457c-b02c-465b0b9f4d21"
+              loading="lazy" />
+            <div
+              class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label text-secondary border border-secondary/30 uppercase tracking-tighter">
+              Origen: Local
+            </div>
+          </div>
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h3 class="font-headline font-bold text-2xl text-on-surface">Aguacate Hass y Papelillo</h3>
+              <p class="text-on-surface-variant text-[11px] uppercase font-label mt-1">Cosecha del Día</p>
+            </div>
+            <p class="font-headline text-2xl font-bold text-secondary">$12.500</p>
+          </div>
+          <div class="flex items-center gap-2 mb-6">
+            <div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-secondary w-4/5 rounded-full"></div>
+            </div>
+            <span class="text-[9px] text-on-surface-variant font-label uppercase">Disponible: 80%</span>
+          </div>
+        </div>
+
+        <!-- Product Card 9 -->
+        <div
+          class="product-card group relative bg-surface-container rounded-lg p-5 transition-all duration-500 hover:bg-surface-container-high hover:shadow-[0_8px_30px_rgba(0,227,253,0.05)] fade-in-up border border-transparent hover:border-outline-variant/30"
+          data-category="verduras" style="transition-delay: 300ms;">
+          <div class="relative h-64 overflow-hidden rounded-md mb-6 glass-border">
+            <img alt="Zanahoria fresca y crujiente"
+              class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+              src="https://noticiasenlinea.com.co/wp-content/uploads/2023/12/descarga-28.jpg" loading="lazy" />
+            <div
+              class="absolute top-4 left-4 bg-surface/80 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label text-tertiary border border-tertiary/30 uppercase tracking-tighter">
+              Origen: Huila
+            </div>
+          </div>
+          <div class="flex justify-between items-start mb-3">
+            <div>
+              <h3 class="font-headline font-bold text-2xl text-on-surface">Zanahoria</h3>
+              <p class="text-on-surface-variant text-[11px] uppercase font-label mt-1">Mix Especial</p>
+            </div>
+            <p class="font-headline text-2xl font-bold text-secondary">$3.500</p>
+          </div>
+          <div class="flex items-center gap-2 mb-6">
+            <div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+              <div class="h-full bg-tertiary w-1/2 rounded-full"></div>
+            </div>
+            <span class="text-[9px] text-on-surface-variant font-label uppercase">Disponible: 50%</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-24 bg-surface-container-low overflow-hidden relative border-t border-surface-variant/30">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-secondary/5 blur-[100px] rounded-full"></div>
+    <div class="max-w-7xl mx-auto px-8 relative z-10">
+      <h2 class="text-4xl font-headline font-bold text-on-surface mb-16 text-center fade-in-up">Lo Que Dicen Nuestros
+        Clientes</h2>
+
+      <div class="flex flex-col md:flex-row gap-8">
+
+        <!-- Testimonial 1 -->
+        <div
+          class="flex-1 bg-surface-container p-10 rounded-xl glass-border shadow-lg hover:shadow-[0_8px_30px_rgba(63,255,129,0.05)] transition-shadow duration-300 fade-in-up">
+          <div class="flex gap-1 text-primary mb-6">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+          </div>
+          <p class="text-lg italic text-on-surface mb-8 font-body leading-relaxed">"La calidad de las frutas y verduras
+            es excelente. Se nota que son productos frescos del día. El servicio a domicilio es muy puntual y los
+            precios son justos."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-full bg-surface-variant border-2 border-primary/40 overflow-hidden">
+              <img alt="Retrato de un cliente satisfecho" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ51QZdhVRWxucZAWq0-ePEsCSTihLh45pxg_8OFisGoP3p7lliBv30ClI1fvpUdqePdUUExTM3PuBn8jPlS7_QVY5-e683MIbzv6xUxaxRzRi24mk2nGNUfgu4JLdj6GxBrUz07SFDK-y8Aug1EECWJVlOuF26bIBjLPxAWYXcjUZ24Z8dLFJv1V4nzbclfSS6Kj2jO7SNHPRNZ7iuD9oCnb3_wi0s8bBl6mXSxCdW0iVLBb_sJVZpB8zMBj3JKc-R9tozg9OEB4"
+                loading="lazy" />
+            </div>
+            <div>
+              <p class="font-headline font-bold text-on-surface leading-none text-lg">María González</p>
+              <p class="text-xs text-on-surface-variant font-label uppercase tracking-widest mt-1">Cliente Frecuente</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div
+          class="flex-1 bg-surface-container p-10 rounded-xl glass-border shadow-lg hover:shadow-[0_8px_30px_rgba(0,227,253,0.05)] transition-shadow duration-300 md:translate-y-8 fade-in-up"
+          style="transition-delay: 200ms;">
+          <div class="flex gap-1 text-secondary mb-6">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+          </div>
+          <p class="text-lg italic text-on-surface mb-8 font-body leading-relaxed">"Fruver El Edén es mi lugar favorito
+            para comprar. Siempre tienen productos frescos y la atención es excelente. Los recomiendo 100%."</p>
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-full bg-surface-variant border-2 border-secondary/40 overflow-hidden">
+              <img alt="Retrato de analista profesional" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhhUyPJjGrLMAyDeNYclz4pp-bXUeBI0_nN9a5TEQM4sjL75dDt2BtE-68m0haauy8fN36ANJYrCvfEKNLEnfG6yC_cJlX7Bqu9w7VZfQea_5HBWCCzYOiyvDYT8LPLrH4GrrysRyYcH8GHWsEUiEARmSLBu0FwPtmynImWgo7aawrO1JvK6hp0nPkM8lBhBfT_aVg5ONP0XB0AUd7lV275qT61DSdQeiGB-k1g0RA9X2PogrRC-tqe65G7MF7E9U5qHslEyHCvMo"
+                loading="lazy" />
+            </div>
+            <div>
+              <p class="font-headline font-bold text-on-surface leading-none text-lg">Carlos Ramírez</p>
+              <p class="text-xs text-on-surface-variant font-label uppercase tracking-widest mt-1">Amante de lo Natural
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="py-12 md:py-24 bg-surface" id="contacto">
+    <div class="max-w-7xl mx-auto px-4 md:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+
+        <div class="fade-in-up">
+          <span class="text-primary font-label tracking-[0.3em] uppercase text-xs mb-4 block">Contáctanos</span>
+          <h2 class="text-3xl md:text-5xl lg:text-6xl font-headline font-bold text-on-surface mb-6 md:mb-8">Visita <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Fruver El Edén</span>
+          </h2>
+          <p class="text-on-surface-variant mb-8 md:mb-12 max-w-md text-sm md:text-lg loading-relaxed">Encuéntranos en el corazón de La
+            Plata. Productos frescos y la mejor atención te esperan en nuestro local.</p>
+
+          <div class="space-y-6 md:space-y-8">
+            <div class="flex items-center gap-4 group cursor-pointer">
+              <div
+                class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-surface-container border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors duration-300">
+                <span class="material-symbols-outlined text-lg md:text-xl">call</span>
+              </div>
+              <a href="tel:+573124567890"
+                class="font-label text-sm md:text-base tracking-wide group-hover:text-primary transition-colors">312 456 7890</a>
+            </div>
+            <div class="flex items-center gap-4 group cursor-pointer">
+              <div
+                class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-surface-container border border-primary/20 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors duration-300">
+                <span class="material-symbols-outlined text-lg md:text-xl">location_on</span>
+              </div>
+              <p class="font-label text-sm md:text-base tracking-wide group-hover:text-primary transition-colors">Calle 4 # 10-25,
+                La Plata, Huila</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-surface-container-low p-6 md:p-10 lg:p-12 rounded-2xl glass-border shadow-2xl fade-in-up"
+          style="transition-delay: 200ms;">
+          <form class="space-y-6 md:space-y-8" aria-label="Formulario de contacto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+              <div class="group">
+                <label
+                  class="block text-[10px] md:text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 md:mb-3 group-focus-within:text-primary transition-colors">Nombre
+                  Completo</label>
+                <input
+                  class="w-full bg-surface-container-high rounded-sm border border-transparent focus:border-primary/40 focus:ring-0 px-4 py-3 text-sm text-on-surface placeholder:text-emerald-100/10 transition-colors"
+                  placeholder="Tu nombre" type="text" required />
+              </div>
+              <div class="group">
+                <label
+                  class="block text-[10px] md:text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 md:mb-3 group-focus-within:text-primary transition-colors">Correo
+                  Electrónico</label>
+                <input
+                  class="w-full bg-surface-container-high rounded-sm border border-transparent focus:border-primary/40 focus:ring-0 px-4 py-3 text-sm text-on-surface placeholder:text-emerald-100/10 transition-colors"
+                  placeholder="Tu email" type="email" required />
+              </div>
+            </div>
+            <div class="group">
+              <label
+                class="block text-[10px] md:text-xs font-label uppercase tracking-widest text-on-surface-variant mb-2 md:mb-3 group-focus-within:text-primary transition-colors">Mensaje</label>
+              <textarea
+                class="w-full bg-surface-container-high rounded-sm border border-transparent focus:border-primary/40 focus:ring-0 p-4 md:p-5 text-sm text-on-surface placeholder:text-emerald-100/10 resize-none transition-colors"
+                placeholder="Escribe tu mensaje..." rows="5" required></textarea>
+            </div>
+            <button type="submit"
+              class="w-full py-4 md:py-5 rounded bg-primary text-on-primary font-headline font-bold tracking-[0.2em] uppercase text-sm hover:bg-primary-fixed-dim transition-all duration-300 shadow-[0_0_20px_rgba(63,255,129,0.2)] hover:shadow-[0_0_30px_rgba(63,255,129,0.4)] flex justify-center items-center gap-2 md:gap-3 active:scale-[0.98]">
+              ENVIAR MENSAJE
+              <span class="material-symbols-outlined text-base md:text-lg">send</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="w-full pt-16 md:pt-20 pb-10 border-t border-emerald-900/30 bg-[#08100c] relative overflow-hidden">
+    <!-- Subtle background glow -->
+    <div
+      class="absolute bottom-[-100px] left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-primary/5 blur-[80px] rounded-full pointer-events-none">
+    </div>
+
+    <div
+      class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row justify-between items-center gap-8 md:gap-10 relative z-10 fade-in-up">
+      <div class="flex flex-col items-center md:items-start gap-3 text-center md:text-left">
+        <div class="text-xl md:text-2xl font-bold text-primary font-headline tracking-widest">FRUVER EL EDÉN</div>
+        <p class="text-on-surface-variant/60 text-[10px] md:text-[11px] tracking-[0.2em] font-label font-medium uppercase">FRUTAS Y
+          VERDURAS FRESCAS</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-body text-xs md:text-sm font-medium tracking-wide"
+          href="#">Política de Privacidad</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-body text-xs md:text-sm font-medium tracking-wide"
+          href="#catalogo">Domicilios</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-body text-xs md:text-sm font-medium tracking-wide"
+          href="#catalogo">Promociones</a>
+        <a class="text-on-surface-variant hover:text-primary transition-colors font-body text-xs md:text-sm font-medium tracking-wide"
+          href="#contacto">Contacto</a>
+      </div>
+
+      <div class="text-on-surface-variant/40 font-body text-[10px] md:text-xs tracking-wider text-center md:text-right uppercase">
+        &copy; 2024 FRUVER EL EDÉN. <br class="hidden md:block" /> TODOS LOS DERECHOS RESERVADOS.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Combo Familiar -->
+  <div id="modal-combo-familiar" class="fixed inset-0 z-[100] hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <!-- Overlay Oscuro -->
+    <div class="modal-overlay absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity opacity-0"></div>
+
+    <!-- Modal Container -->
+    <div class="modal-container absolute inset-0 flex items-center justify-center p-4">
+      <!-- Flyer Content - Vertical format centrado -->
+      <div class="modal-content relative w-full max-w-md transform scale-95 opacity-0 transition-all duration-300">
+        
+        <!-- Main Flyer Card: Degradado verde oscuro profundo -->
+        <div class="relative bg-gradient-to-b from-[#0a3821] via-[#052112] to-[#02140a] rounded-[2rem] overflow-visible shadow-[0_0_80px_rgba(163,230,53,0.2)] border-2 border-lime-400/20 px-6 py-10 pb-12">
+          
+          <!-- Decorative Glow Effects -->
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[300px] bg-lime-400/10 blur-[100px] pointer-events-none rounded-t-full"></div>
+          
+          <!-- Botón de Cerrar (X) oculto fuera o en borde derecho -->
+          <button class="modal-close absolute -top-4 -right-4 md:-right-6 md:-top-6 z-50 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/80 backdrop-blur-md border border-lime-400 text-lime-400 hover:bg-lime-400 hover:text-black hover:scale-110 transition-all shadow-[0_0_15px_rgba(163,230,53,0.5)] group" aria-label="Cerrar modal">
+            <span class="material-symbols-outlined font-bold">close</span>
+          </button>
+
+          <!-- 1. Encabezado - Rótulo de Madera -->
+          <div class="text-center relative z-10 -mt-14 mb-4">
+            <div class="inline-block relative transform -rotate-2 hover:rotate-0 transition-transform duration-300">
+              <!-- Sombra paralela 3D y Borde estilo madera -->
+              <div class="relative bg-gradient-to-b from-[#8B5A2B] via-[#6e431c] to-[#543011] px-6 py-2 rounded shadow-[0_10px_20px_rgba(0,0,0,0.5)] border-t border-amber-500/40 border-b-[4px] border-[#381e05]">
+                <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width=\"10\" height=\"10\" viewBox=\"0 0 10 10\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cpath d=\"M0 0h10v10H0z\" fill=\"%23381e05\" fill-opacity=\"0.2\"/%3E%3C/svg%3E')] opacity-40 mix-blend-overlay"></div>
+                <!-- Clavos rústicos -->
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#241303] shadow-inner"></div>
+                <div class="absolute right-2 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#241303] shadow-inner"></div>
+                <!-- Texto -->
+                <p class="relative text-sm md:text-base font-black text-amber-100/90 tracking-[0.1em] uppercase drop-shadow-[0_2px_2px_rgba(0,0,0,1)] font-headline">
+                  Promoción del Día
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Título Principal - COMBO FAMILIAR con estilo globo/neon 3D -->
+          <div class="text-center mb-2 relative z-10">
+            <h2 class="font-headline font-black text-[2.5rem] md:text-6xl leading-[1.1] tracking-tighter transform -rotate-1">
+              <span class="relative inline-block w-full">
+                <!-- Sombra Gruesa (Efecto 3D extrusión) -->
+                <span class="absolute inset-0 text-[#0f542c] translate-y-1 md:translate-y-2 translate-x-1 blur-[1px]">COMBO FAMILIAR</span>
+                <!-- Glow neon de fondo -->
+                <span class="absolute inset-0 text-lime-400 blur-xl opacity-70">COMBO FAMILIAR</span>
+                <!-- Texto Franja Principal -->
+                <span class="relative bg-gradient-to-b from-lime-200 via-lime-400 to-[#84cc16] bg-clip-text text-transparent drop-shadow-[0_0_2px_rgba(255,255,255,0.8)]">
+                  COMBO FAMILIAR
+                </span>
+              </span>
+            </h2>
+          </div>
+
+          <!-- 3. Slogan -->
+          <div class="text-center flex items-center justify-center gap-2 mb-8 relative z-10">
+            <div class="w-8 h-px bg-gradient-to-r from-transparent to-white"></div>
+            <p class="text-white text-xs md:text-sm font-body tracking-wide font-medium">
+              Productos frescos directamente del campo al mejor precio
+            </p>
+            <div class="w-8 h-px bg-gradient-to-r from-white to-transparent"></div>
+          </div>
+
+          <!-- 4. Cuadrícula de 3 Productos en 1 Fila -->
+          <!-- Se usan divs verticales estrechos con imagen centrada y la estrella del precio al borde inferior -->
+          <div class="grid grid-cols-3 gap-3 md:gap-4 mb-10 relative z-10">
+            
+            <!-- TARJETA 1 -->
+            <div class="product-flyer-card flex flex-col items-center opacity-0 transform translate-y-4" style="transition: opacity 0.4s ease, transform 0.4s ease; animation-delay: 100ms;">
+              <!-- Borde verde lima con fondo translúcido -->
+              <div class="relative w-full aspect-[4/6] md:aspect-[3/5] bg-gradient-to-br from-[#0e5c2d] to-[#043315] rounded-xl border border-lime-400 shadow-[0_5px_15px_rgba(0,0,0,0.5)] inset-0 p-2 flex flex-col group hover:shadow-[0_0_20px_rgba(163,230,53,0.5)] hover:bg-[#126b35] transition-all">
+
+                <h3 class="text-center font-bold text-lime-100 text-[11px] md:text-sm h-8 flex items-center justify-center leading-tight mb-1">
+                  Papa Premium
+                </h3>
+
+                <!-- Contenedor de imagen con overflow hidden para contención -->
+                <div class="relative w-full flex-grow flex items-center justify-center -mb-4 overflow-hidden rounded-lg">
+                  <!-- Efecto glow en hover -->
+                  <div class="absolute inset-0 bg-lime-400/0 group-hover:bg-lime-400/20 blur-md rounded-full transition-colors duration-300"></div>
+                  <!-- Imagen contenida con object-cover y tamaño adecuado -->
+                  <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Papa" class="w-full h-full object-cover transform group-hover:scale-110 group-hover:-translate-y-1 transition-transform duration-500 drop-shadow-xl" loading="lazy"/>
+                </div>
+              </div>
+
+              <!-- Precio Estrella/Explosión - Tamaño refinado y proporcional -->
+              <div class="relative w-[4rem] h-[4rem] md:w-[5rem] md:h-[5rem] -mt-8 md:-mt-10 group-hover:scale-110 transition-transform flex items-center justify-center">
+                <!-- SVG Estrella 12 Puntas asimétrica -->
+                <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full text-lime-400 drop-shadow-[0_5px_10px_rgba(0,0,0,0.5)]">
+                  <path d="M50 2 L61 18 L80 14 L83 33 L100 42 L88 56 L96 73 L78 78 L72 96 L53 87 L35 98 L29 79 L10 82 L16 63 L0 52 L14 38 L4 21 L22 17 L30 0 L45 13 Z" fill="currentColor"/>
+                </svg>
+                <div class="relative z-10 text-center flex flex-col items-center justify-center leading-none">
+                  <span class="text-[8px] md:text-[9px] font-black text-emerald-950 mb-0.5">$</span>
+                  <span class="text-[1.1rem] md:text-[1.5rem] font-black text-emerald-950 tracking-tighter">3.500</span>
+                  <span class="text-[6px] md:text-[8px] font-black text-emerald-900 mt-0.5">KG</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TARJETA 2 -->
+            <div class="product-flyer-card flex flex-col items-center opacity-0 transform translate-y-4" style="transition: opacity 0.4s ease, transform 0.4s ease; animation-delay: 200ms;">
+              <div class="relative w-full aspect-[4/6] md:aspect-[3/5] bg-gradient-to-br from-[#0e5c2d] to-[#043315] rounded-xl border border-lime-400 shadow-[0_5px_15px_rgba(0,0,0,0.5)] inset-0 p-2 flex flex-col group hover:shadow-[0_0_20px_rgba(163,230,53,0.5)] hover:bg-[#126b35] transition-all">
+                <h3 class="text-center font-bold text-lime-100 text-[11px] md:text-sm h-8 flex items-center justify-center leading-tight mb-1">
+                  Plátano Maduro
+                </h3>
+                <!-- Contenedor de imagen con overflow hidden para contención -->
+                <div class="relative w-full flex-grow flex items-center justify-center -mb-4 overflow-hidden rounded-lg">
+                  <div class="absolute inset-0 bg-lime-400/0 group-hover:bg-lime-400/20 blur-md rounded-full transition-colors duration-300"></div>
+                  <img src="https://images.unsplash.com/photo-1603052875302-d376b7c0638a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Plátano" class="w-full h-full object-cover transform group-hover:scale-110 group-hover:-translate-y-1 transition-transform duration-500 drop-shadow-xl" loading="lazy"/>
+                </div>
+              </div>
+              <!-- Precio Estrella - Tamaño refinado y proporcional -->
+              <div class="relative w-[4rem] h-[4rem] md:w-[5rem] md:h-[5rem] -mt-8 md:-mt-10 group-hover:scale-110 transition-transform flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full text-lime-400 drop-shadow-[0_5px_10px_rgba(0,0,0,0.5)]">
+                  <!-- Estrella rotada ligeramente para variedad visual -->
+                  <g transform="rotate(15 50 50)">
+                    <path d="M50 2 L61 18 L80 14 L83 33 L100 42 L88 56 L96 73 L78 78 L72 96 L53 87 L35 98 L29 79 L10 82 L16 63 L0 52 L14 38 L4 21 L22 17 L30 0 L45 13 Z" fill="currentColor"/>
+                  </g>
+                </svg>
+                <div class="relative z-10 text-center flex flex-col items-center justify-center leading-none">
+                  <span class="text-[8px] md:text-[9px] font-black text-emerald-950 mb-0.5">$</span>
+                  <span class="text-[1.1rem] md:text-[1.5rem] font-black text-emerald-950 tracking-tighter">2.800</span>
+                  <span class="text-[6px] md:text-[8px] font-black text-emerald-900 mt-0.5">KG</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TARJETA 3 -->
+            <div class="product-flyer-card flex flex-col items-center opacity-0 transform translate-y-4" style="transition: opacity 0.4s ease, transform 0.4s ease; animation-delay: 300ms;">
+              <div class="relative w-full aspect-[4/6] md:aspect-[3/5] bg-gradient-to-br from-[#0e5c2d] to-[#043315] rounded-xl border border-lime-400 shadow-[0_5px_15px_rgba(0,0,0,0.5)] inset-0 p-2 flex flex-col group hover:shadow-[0_0_20px_rgba(163,230,53,0.5)] hover:bg-[#126b35] transition-all">
+                <h3 class="text-center font-bold text-lime-100 text-[11px] md:text-sm h-8 flex items-center justify-center leading-tight mb-1">
+                  Tomate Chonto
+                </h3>
+                <!-- Contenedor de imagen con overflow hidden para contención -->
+                <div class="relative w-full flex-grow flex items-center justify-center -mb-4 overflow-hidden rounded-lg">
+                  <div class="absolute inset-0 bg-lime-400/0 group-hover:bg-lime-400/20 blur-md rounded-full transition-colors duration-300"></div>
+                  <img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Tomate" class="w-full h-full object-cover transform group-hover:scale-110 group-hover:-translate-y-1 transition-transform duration-500 drop-shadow-xl" loading="lazy"/>
+                </div>
+              </div>
+              <!-- Precio Estrella - Tamaño refinado y proporcional -->
+              <div class="relative w-[4rem] h-[4rem] md:w-[5rem] md:h-[5rem] -mt-8 md:-mt-10 group-hover:scale-110 transition-transform flex items-center justify-center">
+                <svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full text-lime-400 drop-shadow-[0_5px_10px_rgba(0,0,0,0.5)]">
+                  <!-- Estrella rotada -10deg para variedad -->
+                  <g transform="rotate(-10 50 50)">
+                    <path d="M50 2 L61 18 L80 14 L83 33 L100 42 L88 56 L96 73 L78 78 L72 96 L53 87 L35 98 L29 79 L10 82 L16 63 L0 52 L14 38 L4 21 L22 17 L30 0 L45 13 Z" fill="currentColor"/>
+                  </g>
+                </svg>
+                <div class="relative z-10 text-center flex flex-col items-center justify-center leading-none">
+                  <span class="text-[8px] md:text-[9px] font-black text-emerald-950 mb-0.5">$</span>
+                  <span class="text-[1.1rem] md:text-[1.5rem] font-black text-emerald-950 tracking-tighter">4.200</span>
+                  <span class="text-[6px] md:text-[8px] font-black text-emerald-900 mt-0.5">KG</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Bottom CTA Area -->
+          <div class="relative z-10 flex flex-col items-center">
+            
+            <a href="#contacto" class="modal-cta group relative w-[90%] md:w-4/5 bg-gradient-to-r from-yellow-400 via-amber-400 to-yellow-500 hover:from-lime-400 hover:via-lime-300 hover:to-lime-400 text-emerald-950 px-6 py-4 rounded-xl font-headline font-black tracking-widest uppercase transition-all shadow-[0_8px_30px_rgba(202,138,4,0.5)] hover:shadow-[0_10px_40px_rgba(163,230,53,0.7)] flex items-center justify-center gap-3 overflow-hidden transform hover:-translate-y-1">
+              <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] transition-transform duration-700 pointer-events-none"></div>
+              <span class="material-symbols-outlined text-2xl drop-shadow">shopping_cart</span>
+              <span class="text-xl md:text-2xl drop-shadow-[0_1px_1px_rgba(255,255,255,0.5)]">Pedir Ahora</span>
+              <span class="absolute -right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-5xl opacity-0 group-hover:opacity-20 group-hover:-translate-x-6 transition-all duration-500">trending_flat</span>
+            </a>
+            
+            <!-- Adornos sutiles -->
+            <p class="text-[10px] text-lime-400/80 font-label uppercase tracking-widest mt-4">Ofertas exclusivas de temporada</p>
+          </div>
+          
+          <style>
+            @keyframes shimmer {
+              100% {
+                transform: translateX(100%);
+              }
+            }
+          </style>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts Customizados -->
+  <script src="scripts/main.js"></script>
+</body>
+
+</html>
